@@ -1,11 +1,6 @@
-- hosts: all
-  become: true
-
-  tasks:
-    - debug:
-        msg: >-
-          Testing with Ansible {{ ansible_version.full }} using Python {{ ansible_facts.python_version }}
-          on {{ ansible_facts.distribution }} {{ ansible_facts.distribution_version }}
-
-    - import_role:
-        name: ansible-role-{{ cookiecutter.setup_name }}
+---
+- name: Converge
+  hosts: all
+  gather_facts: true
+  roles:
+    - /mnt/c/workflow/otus/dz1/sre-ansible-role-dedcon

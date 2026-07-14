@@ -1,17 +1,33 @@
+---
 galaxy_info:
-  role_name: ansible-role-{{cookiecutter.setup_name | lower | replace(' ', '_')}}
-  author: kevit
-  description: This role install {{cookiecutter.setup_name}}
-  company: White Horse LLC
+  role_name: sre_ansible_role_dedcon
+  author: seleznevay
+  description: This role installs and configures required services
+  company: OTUS
   license: MIT
-  min_ansible_version: 2.7
+  min_ansible_version: "2.9"
 
   platforms:
+    - name: Ubuntu
+      versions:
+        - focal
+        - jammy
+    - name: Debian
+      versions:
+        - bullseye
+        - bookworm
     - name: EL
       versions:
-        - 7
+        - "7"
+        - "8"
+        - "9"
+    - name: Amazon
+      versions:
+        - "2023"
 
   galaxy_tags:
     - system
+    - linux
+    - automation
 
 dependencies: []
